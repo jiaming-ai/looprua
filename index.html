@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoopRUA: A Self-Improving Robot-Use Agent</title>
+<meta name="description" content="LoopRUA is a robot-use agent that improves its own robot program in a loop of hypotheses, experiments and verification. Its program dresses a seated manikin with two robots and won Phase 1 of the PhyRC 2027 challenge, first of 35 teams.">
+<link rel="canonical" href="https://jiaming.im/looprua/">
+<meta name="theme-color" content="#0d0e12">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoopRUA">
+<meta property="og:title" content="LoopRUA: A Self-Improving Robot-Use Agent">
+<meta property="og:description" content="Two robots dress a seated manikin in a T-shirt. First of 35 teams in Phase 1 of the PhyRC 2027 challenge, an official IEEE ICRA 2027 competition.">
+<meta property="og:url" content="https://jiaming.im/looprua/">
+<meta property="og:image" content="https://jiaming.im/looprua/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoopRUA, number 1 of 35 teams in PhyRC 2027 Phase 1: two robots pull a blue T-shirt onto a seated manikin">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="citation_title" content="LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1">
+<meta name="citation_author" content="Wang, Jiaming">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://jiaming.im/looprua/looprua.pdf">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/page.css">
+</head>
+<body>
+<a class="skip" href="#summary">Skip to the summary</a>
+
+<nav class="bar" aria-label="Page">
+  <a class="bar-name" href="#top">LoopRUA</a>
+  <div class="bar-mid">
+    <a href="#summary">Summary</a><a href="#result">Result</a><a href="#loop">Loop</a><a href="#program">Program</a><a href="#findings">Findings</a><a href="#runs">Runs</a><a href="#cite">Cite</a>
+  </div>
+  <div class="bar-end"><a href="looprua.pdf">Paper</a><a href="assets/video/looprua.mp4" data-film>Video</a></div>
+</nav>
+
+<header class="top" id="top">
+  <svg class="wordmark" viewBox="0 0 3726 932" role="img" aria-label="LoopRUA">
+    <path d="M0 727.5V0H109.8V633.2H439.6V727.5ZM698.1 738.9Q621.3 738.9 564.1 703.7Q507 668.5 475.5 605Q444 541.6 444 457.6Q444 372.5 475.5 308.8Q507 245.2 564.1 210Q621.3 174.8 698.1 174.8Q775.2 174.8 832.4 210Q889.6 245.2 921.3 308.8Q953 372.5 953 457.6Q953 541.6 921.3 605Q889.6 668.5 832.4 703.7Q775.2 738.9 698.1 738.9ZM698.3 649.4Q748.7 649.4 781.2 623.1Q813.7 596.9 829.7 553.1Q845.7 509.3 845.7 457.4Q845.7 404.7 829.7 360.8Q813.7 317 781.2 290.6Q748.7 264.3 698.3 264.3Q648.6 264.3 615.9 290.6Q583.2 317 567.2 360.8Q551.2 404.7 551.2 457.4Q551.2 509.3 567.2 553.1Q583.2 596.9 615.9 623.1Q648.6 649.4 698.3 649.4ZM1099.8 738.9Q1023.1 738.9 965.9 703.7Q908.7 668.5 877.2 605Q845.7 541.6 845.7 457.6Q845.7 372.5 877.2 308.8Q908.7 245.2 965.9 210Q1023.1 174.8 1099.8 174.8Q1177 174.8 1234.2 210Q1291.3 245.2 1323 308.8Q1354.7 372.5 1354.7 457.6Q1354.7 541.6 1323 605Q1291.3 668.5 1234.2 703.7Q1177 738.9 1099.8 738.9ZM1100 649.4Q1150.4 649.4 1182.9 623.1Q1215.4 596.9 1231.5 553.1Q1247.5 509.3 1247.5 457.4Q1247.5 404.7 1231.5 360.8Q1215.4 317 1182.9 290.6Q1150.4 264.3 1100 264.3Q1050.3 264.3 1017.6 290.6Q985 317 969 360.8Q953 404.7 953 457.4Q953 509.3 969 553.1Q985 596.9 1017.6 623.1Q1050.3 649.4 1100 649.4ZM1385.8 931.6V181.6H1488.7V270.3H1497.5Q1507.1 253.4 1524.5 231Q1541.8 208.5 1572.9 191.7Q1604 174.8 1654.7 174.8Q1720.6 174.8 1772.2 208.1Q1823.7 241.4 1853.5 304.3Q1883.2 367.3 1883.2 455.9Q1883.2 543.8 1853.9 607.2Q1824.6 670.6 1773.1 704.4Q1721.5 738.3 1655.1 738.3Q1605.7 738.3 1574.3 721.5Q1542.9 704.7 1525 682.2Q1507.2 659.7 1497.5 642.4H1491.4V931.6ZM1632.1 648Q1679.3 648 1711.2 622.5Q1743.1 597 1759.4 553.3Q1775.6 509.6 1775.6 455.1Q1775.6 400.9 1759.6 358Q1743.5 315 1711.8 290Q1680.1 265 1632.1 265Q1585.7 265 1554 288.7Q1522.4 312.3 1506 355Q1489.7 397.8 1489.7 455.1Q1489.7 512.2 1506.2 555.7Q1522.8 599.1 1554.6 623.6Q1586.5 648 1632.1 648ZM1922.5 727.5V0H2182.1Q2266.7 0 2322.4 29.2Q2378.1 58.3 2406 109.8Q2433.8 161.3 2433.8 228.3Q2433.8 295.1 2406 345.7Q2378.2 396.3 2322.1 424.2Q2266.1 452.1 2181.5 452.1H1985.4V358.2H2171.2Q2225.1 358.2 2258.6 342.8Q2292 327.3 2307.6 298.3Q2323.1 269.3 2323.1 228.3Q2323.1 186.9 2307.4 156.8Q2291.7 126.8 2258.2 110.5Q2224.7 94.1 2170.4 94.1H2032.3V727.5ZM2336.4 727.5 2160.2 399H2281.9L2461.4 727.5ZM2948.7 0H3058.5V478.3Q3058.5 554.7 3022.6 613.5Q2986.8 672.4 2921.9 705.9Q2856.9 739.5 2769.8 739.5Q2682.7 739.5 2617.6 705.9Q2552.5 672.4 2516.5 613.5Q2480.5 554.7 2480.5 478.3V0H2590.3V469.5Q2590.3 518.9 2612.1 557.4Q2633.9 595.8 2674.2 617.7Q2714.6 639.6 2769.8 639.6Q2825.1 639.6 2865.1 617.7Q2905.2 595.8 2926.9 557.4Q2948.7 518.9 2948.7 469.5ZM3192.8 727.5H3076L3338.1 0H3464.7L3726 727.5H3610L3403.9 132.2H3398ZM3212.3 442.8H3590V534.8H3212.3Z"/>
+    <path id="track" d="M899.3 456.8C898.0 474.4 898.4 492.0 895.5 509.6C892.5 527.3 888.4 545.3 881.8 562.7C875.2 580.1 866.8 598.1 855.6 613.9C844.3 629.7 830.3 645.5 814.3 657.5C798.3 669.4 779.1 679.5 759.8 685.6C740.4 691.7 718.9 694.1 698.5 694.1C678.0 694.1 656.5 691.8 637.1 685.7C617.8 679.6 598.6 669.5 582.6 657.6C566.6 645.6 552.5 629.8 541.3 614.0C530.0 598.2 521.7 580.1 515.1 562.7C508.4 545.3 504.4 527.3 501.4 509.6C498.5 492.0 497.6 474.4 497.6 456.8C497.6 439.2 498.6 421.7 501.5 404.1C504.5 386.4 508.5 368.4 515.1 351.0C521.8 333.6 530.1 315.5 541.3 299.7C552.6 283.9 566.6 268.1 582.6 256.2C598.6 244.2 617.8 234.1 637.1 228.0C656.5 221.9 678.0 219.5 698.5 219.5C718.9 219.5 740.4 222.0 759.8 228.1C779.1 234.2 798.3 244.3 814.3 256.2C830.2 268.2 844.3 284.0 855.5 299.8C866.7 315.6 875.1 333.6 881.7 351.0C888.4 368.4 892.4 386.4 895.4 404.1C898.3 421.7 898.0 439.2 899.3 456.8C900.6 474.4 900.3 492.0 903.2 509.6C906.1 527.3 910.2 545.3 916.8 562.7C923.4 580.1 931.8 598.2 943.0 614.0C954.3 629.8 968.4 645.6 984.3 657.6C1000.3 669.5 1019.6 679.6 1038.9 685.7C1058.2 691.8 1079.8 694.1 1100.2 694.1C1120.6 694.1 1142.2 691.7 1161.5 685.6C1180.8 679.5 1200.1 669.4 1216.1 657.5C1232.0 645.5 1246.1 629.7 1257.3 613.9C1268.6 598.1 1276.9 580.1 1283.6 562.7C1290.2 545.3 1294.3 527.3 1297.2 509.6C1300.1 492.0 1301.1 474.4 1301.1 456.8C1301.1 439.2 1300.0 421.7 1297.1 404.1C1294.2 386.4 1290.1 368.4 1283.5 351.0C1276.8 333.6 1268.5 315.6 1257.3 299.8C1246.0 284.0 1232.0 268.2 1216.0 256.2C1200.1 244.3 1180.8 234.2 1161.5 228.1C1142.2 222.0 1120.6 219.5 1100.2 219.5C1079.8 219.5 1058.2 221.9 1038.9 228.0C1019.6 234.1 1000.3 244.2 984.4 256.2C968.4 268.1 954.3 283.9 943.1 299.7C931.8 315.5 923.5 333.6 916.9 351.0C910.3 368.4 906.2 386.4 903.3 404.1C900.4 421.7 900.7 439.2 899.3 456.8Z" fill="none"/>
+    <circle class="dot dot-run" r="34"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#track"/></animateMotion></circle>
+    <circle class="dot dot-still" r="34" cx="899" cy="457"/>
+    <g class="wm-notes" aria-hidden="true"><text x="2176" y="244">Robot-</text><text x="2769" y="330">Use</text><text x="3401" y="664">Agent</text></g>
+  </svg>
+  <div class="title">
+    <h1><span class="sr">LoopRUA: </span>A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase&nbsp;1</h1>
+    <p class="who"><a href="https://jiaming.im/">Jiaming Wang</a><span>National University of Singapore</span></p>
+    <p class="links"><a href="looprua.pdf">Paper</a><a href="assets/video/looprua.mp4" data-film>Video <span class="soft">1:05</span></a><a href="https://emprise.cs.cornell.edu/phyrc/challenge-2027/#results">Leaderboard</a><a href="#cite">BibTeX</a></p>
+  </div>
+</header>
+
+<section class="hero" aria-label="One full run of the program">
+  <div class="stagebox" id="run">
+    <video class="clip" poster="assets/img/hero.jpg" muted loop playsinline preload="auto" aria-label="Two mobile robots pick up a blue T-shirt, bring it to a seated manikin and put it on.">
+      <source src="assets/video/hero-m.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <p class="tag tl">One full run, in simulation</p>
+    <p class="tag tr" id="run-speed">12× speed</p>
+    <div class="runbar">
+      <p class="points"><b id="run-points">0</b> / 50 points</p>
+      <p class="now" id="run-now" aria-hidden="true">Pickup</p>
+      <ol class="stages" id="run-stages">
+        <li><button type="button"><i></i><span>Pickup</span></button></li>
+        <li><button type="button"><i></i><span>Entry</span></button></li>
+        <li><button type="button"><i></i><span>Slide</span></button></li>
+        <li><button type="button"><i></i><span>Carry</span></button></li>
+        <li><button type="button"><i></i><span>Hem pass</span></button></li>
+        <li><button type="button"><i></i><span>Neck</span></button></li>
+      </ol>
+    </div>
+  </div>
+  <div class="first">
+    <p class="first-n">#1</p>
+    <p class="first-t">of 35 teams in Phase&nbsp;1 of PhyRC&nbsp;2027, an official IEEE&nbsp;ICRA competition</p>
+    <dl>
+      <div><dt>50&#8202;/&#8202;50</dt><dd>points on every hidden layout</dd></div>
+      <div><dt>2.4×</dt><dd>the points per second of the only other team with full points</dd></div>
+    </dl>
+  </div>
+</section>
+
+<main>
+<section class="sec" id="summary">
+  <h2 class="h">Summary</h2>
+  <p class="say">LoopRUA uses a coding agent to operate the robots <b>while their program is being developed, not while it runs</b>. The agent forms a hypothesis, tests it on two simulated robots and <b>keeps a change only if it passes verification</b>. The result is a program that dresses a seated manikin in a <span class="nb">T-shirt</span> <b>from camera observations</b>, without a vision-language model.</p>
+  <div class="abstract">
+    <h3>Abstract</h3>
+    <p>Robot-use agents (RUAs), which operate a robot through its sensors and actuators, have demonstrated tabletop, dexterous, and household manipulation, including folding garments on a table, yet little research has examined how they manipulate deformable objects with two coordinated robots. We present LoopRUA, a robot-use agent that improves a program through recursive self-improvement (RSI) on a long-horizon task in which two mobile manipulators dress a seated manikin in a <span class="nb">T-shirt</span>. In a closed loop, a coding agent with fixed weights formulates hypotheses, tests them on the simulated robots under human supervision, verifies each resulting modification, and revises the program, its tools, and its memory accordingly. The resulting system won Phase 1 of the ICRA 2027 PhyRC challenge, obtaining the full 50 points on every hidden layout at 0.39 points per second, compared to 0.16 for the only other team with full points.</p>
+  </div>
+</section>
+
+<section class="sec blue" id="result">
+  <h2 class="h">Result</h2>
+  <div class="two">
+    <p class="say">Two Stretch&nbsp;4 robots have to put a <span class="nb">T-shirt</span> on a seated manikin. A run earns up to 50 points, for the pickup, both sleeves, the shoulder, both upper arms and the head. <b>LoopRUA’s program earned all of them on every hidden layout.</b></p>
+    <div class="board">
+      <table>
+        <caption>Top five of the 35 teams, final leaderboard of Phase&nbsp;1. Points are the mean over the same three hidden layouts. Points per second only break ties.</caption>
+        <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">Points of 50</th><th scope="col">Dressed</th><th scope="col">Points/s</th></tr></thead>
+        <tbody>
+          <tr class="us"><td>1</td><th scope="row">LoopRUA<small>listed as <span class="nb">jiaming-wang</span></small></th><td><span class="meter" style="--v:100%"></span>50.00</td><td>3 of 3</td><td>0.393</td></tr>
+          <tr><td>2</td><th scope="row">eminmeydanoglu<small>ITU Aksoy Lab</small></th><td><span class="meter" style="--v:100%"></span>50.00</td><td>3 of 3</td><td>0.163</td></tr>
+          <tr><td>3</td><th scope="row">xtli312<small>Style3D</small></th><td><span class="meter" style="--v:70%"></span>35.00</td><td>2 of 3</td><td>0.163</td></tr>
+          <tr><td>4</td><th scope="row">Raj Patil</th><td><span class="meter" style="--v:70%"></span>35.00</td><td>2 of 3</td><td>0.091</td></tr>
+          <tr><td>5</td><th scope="row">cmu_rchi</th><td><span class="meter" style="--v:56.7%"></span>28.33</td><td>1 of 3</td><td>0.516</td></tr>
+        </tbody>
+      </table>
+      <p class="more"><a href="https://emprise.cs.cornell.edu/phyrc/challenge-2027/#results">Official results</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="loop">
+  <h2 class="h">The loop</h2>
+  <div class="two">
+    <p class="say">The weights of the agent never change. <b>What improves is the program, the tools and the memory.</b></p>
+    <div class="side">
+      <p>The agent is a general-purpose coding agent, Claude Code, with a shell and files. It has no robot-specific tools, demonstrations, pretrained models or provided primitives, so it writes everything on the raw interface of the simulator. Once the program worked, a team of Claude and Codex agents ran the same loop to make it faster.</p>
+      <p>A human supervisor sets the goals, answers questions about the rules and contributes design ideas. Two principles of the program came from them: handle the shirt where the body holds it, and choose each stage from what the cameras show.</p>
+    </div>
+  </div>
+  <div class="track" id="track-box">
+    <svg aria-hidden="true"><path class="t-line"/><g class="t-stops"></g><circle class="t-dot" r="7"/></svg>
+    <ol class="steps">
+      <li>
+        <h3>Hypothesis</h3>
+        <div class="card code"><pre>neck:
+  <mark>seat_first_far: false</mark></pre><p>A new option, off by default: look for the collar from a farther viewpoint.</p></div>
+        <p>The agent reads its memory, forms a hypothesis and writes it into the program as an option.</p>
+      </li>
+      <li>
+        <h3>Experiments</h3>
+        <div class="card film9"><video class="clip" data-src="assets/video/experiments.mp4" poster="assets/img/experiments.jpg" muted loop playsinline preload="none" aria-label="Nine development runs side by side. Five have a red frame because they failed."></video></div>
+        <p>Replays from saved states take minutes, a full run from reset more than an hour. Ideas are tried cheaply first. A red frame marks a failure.</p>
+      </li>
+      <li>
+        <h3>Verification</h3>
+        <div class="card check"><dl><div><dt>Runs below 50 points</dt><dd>none, one allowed</dd><dd class="ok">Pass</dd></div><div><dt>Points per second</dt><dd>19% above the control</dd><dd class="ok">Pass</dd></div></dl></div>
+        <p>Full runs on fresh layouts, against a control. The rule is written down before the test starts.</p>
+      </li>
+      <li>
+        <h3>Memory</h3>
+        <div class="card quote"><p>A straight base path across her front tipped a robot over (its base drove into her legs): base paths need a keep-out zone around her.</p></div>
+        <p>Each test leaves a report and a one-sentence lesson, also when the change is refused.</p>
+      </li>
+    </ol>
+    <p class="back">The next iteration starts from the new program, tools and memory</p>
+  </div>
+</section>
+
+<section class="sec yellow" id="refused" aria-label="What verification refused">
+  <p class="shout">7 of 15 changes were refused.</p>
+  <div class="two">
+    <div class="tests" role="img" aria-label="Of 15 changes that went to verification, 8 passed and 7 were refused. Five of the seven refused changes had looked good in inexpensive tests.">
+      <div class="t-row"><span>Passed</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="t-row no"><span>Refused</span><i></i><i></i><i></i><i></i><i></i><i class="gap"></i><i></i></div>
+      <p class="brace">had looked good in inexpensive tests</p>
+    </div>
+    <div class="side">
+      <p class="mid">Five of the seven had been favoured by replays, a pilot on a few layouts or an estimate from old runs. Two of those five would have made the program worse.</p>
+      <p>The refused ideas were not always lost. The submitted program combines two that had each failed on their own, and uses one of them only when the shirt has moved easily so far.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec night" id="program">
+  <h2 class="h">The program</h2>
+  <div class="two">
+    <p class="say">The agent stays behind. <b>What runs on the robots is a program</b> that sends 20 commands per second, computed on a CPU, <b>without a vision-language model</b>.</p>
+    <div class="side"><p>Its only inputs are five RGB-D cameras and the robots’ own joint readings and base poses. A control step takes 4.9&nbsp;ms in the median.</p></div>
+  </div>
+
+  <div class="block">
+    <h3>What it sees</h3>
+    <p>Five images of 256&nbsp;×&nbsp;256 pixels: an overview, and a head and a wrist camera on each robot. The program sorts every pixel into shirt, body, robot and background. Move the slider to compare.</p>
+  </div>
+  <div class="cams" id="cams">
+    <video class="clip src" data-src="assets/video/cameras.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <figure><canvas width="320" height="320"></canvas><p class="tag tr">2× speed</p><figcaption>Overview</figcaption></figure>
+    <figure><canvas width="320" height="320"></canvas><figcaption>Wrist, robot A</figcaption></figure>
+    <figure><canvas width="320" height="320"></canvas><figcaption>Wrist, robot B</figcaption></figure>
+    <figure><canvas width="320" height="320"></canvas><figcaption>Head, robot A</figcaption></figure>
+    <figure><canvas width="320" height="320"></canvas><figcaption>Head, robot B</figcaption></figure>
+  </div>
+  <div class="wipe">
+    <label for="wipe">Camera image</label><input id="wipe" type="range" min="0" max="100" value="50" aria-label="Share of each image that shows what the program recognizes"><span>What the program recognizes</span>
+  </div>
+
+  <div class="wide">
+    <figure class="vid">
+      <video class="clip" data-src="assets/video/state.mp4" poster="assets/img/state.jpg" muted loop playsinline preload="none" aria-label="The manikin during the run. Dots on the arms, head and body are orange where the program estimates bare skin and green where it estimates cloth."></video>
+      <p class="tag tr">22× speed</p>
+      <p class="key"><span><i style="background:#ff963c"></i>bare</span><span><i style="background:#34d38c"></i>covered</span></p>
+    </figure>
+    <div class="beside">
+      <h3>What it checks</h3>
+      <p>After every stage the program estimates which parts of the body the shirt covers. A stage that has finished its motion may still have missed its effect.</p>
+      <p>In that case the program chooses the next stage from what it sees, and that can be an earlier one.</p>
+      <h3>What it asks</h3>
+      <p>Each stage asks for one feature at a time, such as the edge of the collar. The answer is a point in space or a typed refusal, and a refusal makes a free robot look again from another viewpoint.</p>
+      <ul class="refuse" aria-label="The four refusals"><li>not visible</li><li>not found</li><li>state mismatch</li><li>not validated</li></ul>
+    </div>
+  </div>
+
+  <div class="block"><h3>Six stages</h3></div>
+  <ol class="six">
+    <li><img src="assets/img/stage-pickup.jpg" width="720" height="540" loading="lazy" alt="Two robots carry the shirt by its hem towards the manikin."><h4>Pickup</h4><p>Both robots grasp the hem of the back panel and bring the shirt over.</p></li>
+    <li><img src="assets/img/stage-entry.jpg" width="720" height="540" loading="lazy" alt="Both hands of the manikin go into the open hem, seen from behind the head."><h4>Entry</h4><p>The hands go into the open hem.</p></li>
+    <li><img src="assets/img/stage-slide.jpg" width="720" height="540" loading="lazy" alt="The shirt lies along both arms, the hem across the face."><h4>Slide</h4><p>The hem moves along both arms until it lies across the face.</p></li>
+    <li><img src="assets/img/stage-carry.jpg" width="720" height="540" loading="lazy" alt="One gripper holds the collar above the arms, the hands come out of the sleeves."><h4>Carry</h4><p>One robot takes the collar to the nape, which threads both arms into the sleeves. The other secures a sleeve.</p></li>
+    <li><img src="assets/img/stage-hem.jpg" width="720" height="540" loading="lazy" alt="Two grippers pull the back hem over the head, seen from behind."><h4>Hem pass</h4><p>The back hem goes over the crown and down the back.</p></li>
+    <li><img src="assets/img/stage-neck.jpg" width="720" height="540" loading="lazy" alt="The collar sits on the neck of the manikin, the shirt is on."><h4>Neck</h4><p>The collar comes over the head and is pulled down onto the neck.</p></li>
+  </ol>
+</section>
+
+<section class="sec" id="findings">
+  <h2 class="h">Findings</h2>
+  <div class="finds">
+    <article>
+      <h3>More than a third of the runs need a second try</h3>
+      <p>In our local evaluation every run ends with full points, but only 63% get there in a single pass. In most of the others it is enough to repeat the final pull on the collar.</p>
+      <div class="stack" aria-hidden="true"><i class="a" style="flex:63"></i><i class="b" style="flex:29"></i><i class="c" style="flex:8"></i></div>
+      <ul class="parts">
+        <li><i class="a"></i><b>63%</b>finish in a single pass</li>
+        <li><i class="b"></i><b>29%</b>repeat the final pull, one to four times</li>
+        <li><i class="c"></i><b>8%</b>repeat a stage, mostly the last one</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Work on the shirt where the body holds it</h3>
+      <p>The obvious plan is to pull the shirt on by its hem alone. The program’s slide stage tries this in every run, and the pull always stops far short, because the body holds the cloth.</p>
+      <p class="fig"><b>30&nbsp;cm</b><span>short of the target in the median, at least 25&nbsp;cm in every recorded run</span></p>
+      <p>So the program handles the shirt locally: the collar at the head, the sleeves at the hands and upper arms, the hem across the face.</p>
+    </article>
+    <article class="full">
+      <h3>At the edge of cloth, one pixel can land on the wrong layer</h3>
+      <div class="two even">
+        <div>
+          <p>A general method picks a pixel and lifts it to 3-D with the measured depth. At a cloth edge that depth often belongs to the surface behind, so even the exact pixel misses by 8.7&nbsp;cm on average.</p>
+          <p>Our queries miss by 0.6&nbsp;cm on the targets they answer, and they are the only method that refuses when the target is not there. The price is that they also refuse 16% of the targets that are. DINOv3 comes close, at 1.5&nbsp;cm, once it is restricted to the cloth.</p>
+          <figure class="paperfig"><img src="assets/img/perception.png" width="1400" height="588" loading="lazy" alt="Left: wrist camera image of the collar. Right: enlarged target area and depth profile. The DINOv3 pixel lands on the layer behind, 4.2 cm off, the program’s query is 0.3 cm off."><figcaption>One example from the paper. Just two pixels left of the target, the measured depth belongs to the layer behind.</figcaption></figure>
+        </div>
+        <div class="bars" id="perception">
+          <p class="cap">Mean 3-D error on cloth targets, in cm</p>
+          <div class="row us"><span class="n">Our queries<small>one feature each, or a refusal</small></span><span class="b"><i style="--v:.6"></i><em>0.6</em></span></div>
+          <div class="row"><span class="n">Landmark prior<small>body landmark plus a fixed offset</small></span><span class="b"><i style="--v:2.2"></i><em>2.2</em></span></div>
+          <div class="row"><span class="n">DINOv3 match<small>matched image features</small></span><span class="b"><i class="raw" style="--v:9.2"></i><i style="--v:1.5"></i><em>9.2, with cloth mask 1.5</em></span></div>
+          <div class="row"><span class="n">VLM pointing<small>GPT-6.2 picks the pixel</small></span><span class="b"><i class="raw" style="--v:12.7"></i><i style="--v:5.6"></i><em>12.7, with cloth snap 5.6</em></span></div>
+          <div class="row ref"><span class="n">Exact pixel<small>the true pixel, for reference</small></span><span class="b"><i class="raw" style="--v:8.7"></i><i style="--v:2.8"></i><em>8.7, with cloth snap 2.8</em></span></div>
+          <p class="legend"><span><i class="raw"></i>pixel lifted with its own depth</span><span><i></i>restricted to the cloth</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="full">
+      <h3>Friction hardly matters, the size of the shirt does</h3>
+      <div class="two even">
+        <p>The program was tested unchanged while one property of the simulation changed. Without friction between shirt and manikin it does about as well as before. A shirt that is 5% smaller or larger often makes it fail, probably because the paths of the entry and the slide are set for the shirt of the challenge.</p>
+        <div class="bars pct">
+          <p class="cap">Share of layouts with full points, under shorter time limits than in the main evaluation</p>
+          <div class="row us"><span class="n">As submitted<small>two repeated runs</small></span><span class="b"><i style="--v:94"></i><em>94%</em></span></div>
+          <div class="row"><span class="n">No friction<small>between shirt and manikin</small></span><span class="b"><i style="--v:88"></i><em>88%</em></span></div>
+          <div class="row"><span class="n">Shirt 5% larger</span><span class="b"><i style="--v:63"></i><em>63%</em></span></div>
+          <div class="row"><span class="n">Shirt 5% smaller</span><span class="b"><i style="--v:38"></i><em>38%</em></span></div>
+        </div>
+      </div>
+    </article>
+    <article class="full limits">
+      <h3>Limits</h3>
+      <div class="two even">
+        <p>All results are in simulation, where a closed gripper holds the cloth without slipping. The score does not measure the forces on the body, so the results say nothing about safety for people.</p>
+        <p>The strategy, the body template and the landmarks are made for one shirt and one seated body. Another task needs further development with the simulator.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec night" id="runs">
+  <h2 class="h">More runs</h2>
+  <div class="two">
+    <p class="say">Each layout puts the shirt on one of four tables and shifts and turns the chair. <b>The program stays the same.</b></p>
+    <div class="side"><p>On the third layout the collar did not come over the head at first. The program saw that and repeated the stage until it did.</p></div>
+  </div>
+  <figure class="vid grid3" id="layouts">
+    <video class="clip" poster="assets/img/layouts.jpg" muted loop playsinline preload="none" aria-label="Three layouts side by side, dressed by the same program in 72, 68 and 171 seconds.">
+      <source data-src="assets/video/layouts-m.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source data-src="assets/video/layouts.mp4" type="video/mp4">
+    </video>
+    <p class="tag tr" id="lay-speed">24× speed</p>
+    <div class="clocks">
+      <div><b>72 s</b><span>fully dressed</span></div>
+      <div><b>68 s</b><span>fully dressed</span></div>
+      <div><b>171 s</b><span>fully dressed</span></div>
+    </div>
+    <figcaption>Time from the first contact of the shirt with the manikin to the last point.</figcaption>
+  </figure>
+  <div class="pair">
+    <figure class="vid">
+      <video class="clip" data-src="assets/video/eyes.mp4" poster="assets/img/eyes.jpg" muted loop playsinline preload="none" aria-label="The view of the manikin: the open hem comes over both arms, then the shirt passes the eyes."></video>
+      <p class="tag tr">5× speed</p>
+      <figcaption>The same run through the eyes of the manikin.</figcaption>
+    </figure>
+    <figure class="vid">
+      <a class="play" href="assets/video/looprua.mp4" data-film><img src="assets/img/film.jpg" width="1280" height="720" loading="lazy" alt="Still from the video: number 1, we won the IEEE ICRA PhyRC Challenge"><span class="btn">Play the video <span class="soft">1:05</span></span></a>
+      <figcaption>The whole story in one minute, without sound.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="cite">
+  <h2 class="h">Cite</h2>
+  <div class="bib"><button type="button" id="copy">Copy</button><pre id="bibtex">@misc{wang2026looprua,
+  title  = {{LoopRUA}: A Self-Improving Robot-Use Agent:
+            the Winning Solution to {PhyRC} 2027 Phase 1},
+  author = {Wang, Jiaming},
+  year   = {2026},
+  url    = {https://jiaming.im/looprua/}
+}</pre></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>The task, the simulator, the robots, the shirt and the manikin are from <a href="https://emprise.cs.cornell.edu/phyrc/challenge-2027/">PhyRC 2027, the Physical Robot Caregiving Challenge</a>, organized by the EmPRISE Lab at Cornell and the RIRO Lab at KAIST. Thanks to the organizers.</p>
+  <p><a href="https://jiaming.im/">jiaming.im</a></p>
+</footer>
+
+<dialog id="film" aria-label="Video"><video controls playsinline preload="none" poster="assets/img/film.jpg"></video><button type="button" id="film-close">Close</button></dialog>
+<script src="assets/js/page.js" defer></script>
+</body>
+</html>
