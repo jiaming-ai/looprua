@@ -228,7 +228,7 @@
         <div>
           <p>A general method picks a pixel and lifts it to 3-D with the measured depth. At a cloth edge that depth often belongs to the surface behind, so even the exact pixel misses by 8.7&nbsp;cm on average.</p>
           <p>Our queries miss by 0.6&nbsp;cm on the targets they answer, and they are the only method that refuses when the target is not there. The price is that they also refuse 16% of the targets that are. DINOv3 comes close, at 1.5&nbsp;cm, once it is restricted to the cloth.</p>
-          <figure class="paperfig"><img src="assets/img/perception.png" width="1400" height="588" loading="lazy" alt="Left: wrist camera image of the collar. Right: enlarged target area and depth profile. The DINOv3 pixel lands on the layer behind, 4.2 cm off, the program’s query is 0.3 cm off."><figcaption>One example from the paper. Just two pixels left of the target, the measured depth belongs to the layer behind.</figcaption></figure>
+          <figure class="paperfig"><img src="assets/img/perception.png" width="1400" height="588" loading="lazy" alt="Left: wrist camera image of the collar. Right: enlarged target area and depth profile. The DINOv3 pixel lands on the layer behind, 4.2 cm off, the program’s query is 0.3 cm off."><figcaption>In this example, the depth measured just two pixels left of the target belongs to the layer behind.</figcaption></figure>
         </div>
         <div class="bars" id="perception">
           <p class="cap">Mean 3-D error on cloth targets, in cm</p>
@@ -283,15 +283,7 @@
     </div>
     <figcaption>Time from the first contact of the shirt with the manikin to the last point.</figcaption>
   </figure>
-  <div class="wide">
-    <figure class="vid">
-      <a class="play" href="assets/video/looprua.mp4" data-film><img src="assets/img/film.jpg" width="1280" height="720" loading="lazy" alt="Still from the video: number 1, we won the IEEE ICRA PhyRC Challenge"><span class="btn">Play the video <span class="soft">1:05</span></span></a>
-    </figure>
-    <div class="beside">
-      <h3>The whole story in one minute</h3>
-      <p>A video without sound.</p>
-    </div>
-  </div>
+  <a class="play" href="assets/video/looprua.mp4" data-film><img src="assets/img/film.jpg" width="1920" height="1080" loading="lazy" alt="Still from the video: number 1, we won the IEEE ICRA PhyRC Challenge"><span class="btn">Play the video <span class="soft">1:05</span></span></a>
 </section>
 
 <section class="sec" id="cite">

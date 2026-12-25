@@ -227,7 +227,7 @@ tbody small { display: block; font-size: 14px; color: #dbe3ff; }
 .clocks b { display: block; font-size: clamp(24px, 4.6vw, 84px); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .clocks span { display: block; margin-top: 6px; font-size: clamp(13px, 1.35vw, 22px); line-height: 1.25; min-height: 1.25em; }
 .clocks .done b { color: var(--yellow); }
-.play { position: relative; display: block; }
+.play { position: relative; display: block; margin-top: clamp(28px, 3vw, 48px); }
 .play img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .btn { position: absolute; right: 0; bottom: 0; padding: 14px 20px; background: var(--yellow); color: var(--ink); font-size: 18px; font-weight: 600; }
 .btn::before { content: ""; display: inline-block; margin-right: 10px; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: var(--ink); vertical-align: -1px; }
