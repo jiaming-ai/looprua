@@ -2,7 +2,7 @@
 
 Project page of **LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1** by Jiaming Wang.
 
-**<https://jiaming.im/looprua/>** · [Paper (PDF)](looprua.pdf) · [Video](assets/video/looprua.mp4) · [Official results](https://emprise.cs.cornell.edu/phyrc/challenge-2027/#results)
+**<https://jiaming.im/looprua/>** · [Paper](https://arxiv.org/abs/2612.40549) · [Video](assets/video/looprua.mp4) · [Official results](https://emprise.cs.cornell.edu/phyrc/challenge-2027/#results)
 
 LoopRUA is a robot-use agent that improves its own robot program in a loop of hypotheses, experiments and verification.
 The resulting program dresses a seated manikin in a T-shirt with two mobile manipulators, from camera observations. It
@@ -17,7 +17,7 @@ which takes place in simulation.
 | `assets/css/page.css`, `assets/js/page.js` | Style and behaviour, no framework and no build step |
 | `assets/video/`, `assets/img/` | Clips, stills and the one-minute video |
 | `assets/fonts/` | Inter Tight and JetBrains Mono, with their licences |
-| `looprua.pdf` | The paper |
+| `looprua.pdf` | Copy of the paper, so that earlier links to it keep working |
 
 ## Preview
 
@@ -31,10 +31,13 @@ GitHub Pages serves the `gh-pages` branch from its root.
 
 ```bibtex
 @misc{wang2026looprua,
-  title  = {{LoopRUA}: A Self-Improving Robot-Use Agent:
-            the Winning Solution to {PhyRC} 2027 Phase 1},
-  author = {Wang, Jiaming},
-  year   = {2026},
-  url    = {https://jiaming.im/looprua/}
+  title         = {{LoopRUA}: A Self-Improving Robot-Use Agent:
+                   the Winning Solution to {PhyRC} 2027 Phase 1},
+  author        = {Wang, Jiaming},
+  year          = {2026},
+  eprint        = {2612.40549},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.40549}
 }
 ```
