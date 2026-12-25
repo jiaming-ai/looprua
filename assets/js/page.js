@@ -1,5 +1,5 @@
 /* LoopRUA project page: clips that play only while visible, the run with its stages and points, the loop track, the
-   camera comparison, the clocks of the three layouts, the video player. Everything readable is in the HTML. */
+   clocks of the three layouts, the video player. Everything readable is in the HTML. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -35,9 +35,9 @@
     v.addEventListener('play', show);
     v.addEventListener('pause', show);
     show();
-    if (v.classList.contains('src')) $('.wipe').append(b); else if (!v.closest('.film9')) v.after(b);
+    if (!v.closest('.film9')) v.after(b);
     near.observe(v);
-    seen.observe(v.classList.contains('src') ? v.parentElement && v : v);
+    seen.observe(v);
   }
   const follow = (v, draw) => {                          // call draw on every shown frame while the clip plays
     let on = false;
@@ -93,39 +93,6 @@
     };
     follow(v, draw);
     cells.forEach(c => c.classList.add('done'));
-  }
-
-  /* ---- what it sees: camera image and pixel classes of the same clip, divided at the slider */
-  {
-    const v = $('#cams video'), slider = $('#wipe'), cv = $$('#cams canvas').map(c => c.getContext('2d'));
-    const img = new Image();
-    let touched = calm, t0 = 0, visible = false, raf = 0;
-    const draw = () => {
-      const s = v.readyState >= 2 ? v : img.complete && img.naturalWidth ? img : null;
-      if (!s) return;
-      const x = Math.round(320 * slider.value / 100);
-      cv.forEach((c, i) => {
-        c.drawImage(s, 320 * i, 0, 320, 320, 0, 0, 320, 320);
-        if (x > 0) c.drawImage(s, 320 * i, 320, x, 320, 0, 0, x, 320);
-        if (x > 0 && x < 320) { c.fillStyle = '#fff'; c.fillRect(x - 1, 0, 2, 320); }
-      });
-    };
-    const tick = t => {
-      if (!visible) { raf = 0; return; }
-      if (!touched) { t0 = t0 || t; slider.value = 50 - 50 * Math.cos((t - t0) / 1900); }
-      draw();
-      raf = requestAnimationFrame(tick);
-    };
-    slider.addEventListener('input', () => { touched = true; draw(); });
-    slider.addEventListener('pointerdown', () => { touched = true; });
-    img.onload = draw;
-    new IntersectionObserver(es => {
-      visible = es[0].isIntersecting;
-      if (visible && !img.src) img.src = 'assets/img/cameras.jpg';
-      if (visible && !v.held) { load(v); play(v); } else if (!visible) v.pause();
-      if (visible && !raf) raf = requestAnimationFrame(tick);
-    }).observe($('#cams'));
-    seen.unobserve(v);
   }
 
   /* ---- the loop: a closed track round the four steps; the dot rests at each step and returns */
